@@ -10,7 +10,7 @@ class JwtUtilTest {
         UsuarioDTO u=new UsuarioDTO(1L,"123456785","Admin","Glowlab","admin@gmail.com","hash","ADMIN","ACTIVO");
         var claims=jwt.validar(jwt.generar(u));
         assertEquals("admin@gmail.com",claims.getSubject());
-        assertEquals("ADMIN",claims.getClaimAsString("rol"));
+        assertEquals("ADMIN",claims.get("rol",String.class));
         assertEquals("1",String.valueOf(claims.get("id")));
     }
     @Test void rechazaClaveCorta() {

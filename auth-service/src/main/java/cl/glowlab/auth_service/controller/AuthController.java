@@ -14,7 +14,7 @@ public class AuthController {
     @PostMapping("/login") public LoginResponseDTO login(@Valid @RequestBody LoginRequestDTO req) { return service.login(req); }
     @PostMapping("/refresh") public LoginResponseDTO refrescar(@Valid @RequestBody TokenRequestDTO req) { return service.refrescar(req.token()); }
     @GetMapping("/validate") public Map<String,Object> validar(@RequestParam String token) {
-        try { var c=jwt.validar(token); return Map.of("valido",true,"email",c.getSubject(),"rol",c.getClaimAsString("rol")); }
+        try { var c=jwt.validar(token); return Map.of("valido",true,"email",c.getSubject(),"rol",c.get("rol",String.class)); }
         catch(io.jsonwebtoken.JwtException | IllegalArgumentException e) { return Map.of("valido",false); }
     }
 }
