@@ -20,6 +20,14 @@ public class AuthService {
         if(!"ACTIVO".equals(u.estado()) || !encoder.matches(req.password(),u.password())) throw rechazo();
         return respuesta(u);
     }
+    public LoginResponseDTO refrescar(String token) {
+        try {
+            var claims=jwt.refrescable(token);
+            UsuarioDTO u=usuarios.buscar(claims.getSubject());
+            if(!"ACTIVO".equals(u.estado()) || !String.valueOf(u.id()).equals(String.valueOf(claims.get("id")))) throw rechazo();
+            return respuesta(u);
+        } catch(io.jsonwebtoken.JwtException | IllegalArgumentException | FeignException.NotFound e) { throw rechazo(); }
+    }
     private LoginResponseDTO respuesta(UsuarioDTO u) { return new LoginResponseDTO(jwt.generar(u),"Bearer",new LoginResponseDTO.UsuarioPublico(u.id(),u.run(),u.nombre(),u.apellidos(),u.email(),u.rol(),u.estado())); }
     private ResponseStatusException rechazo() { return new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Credenciales incorrectas"); }
 }

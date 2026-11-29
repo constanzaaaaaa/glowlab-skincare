@@ -13,7 +13,7 @@ public class CabecerasUsuarioFilter implements GlobalFilter, Ordered {
         var limpio = exchange.mutate().request(r -> r.headers(h -> { h.remove("X-Usuario-Id"); h.remove("X-Usuario-Rol"); })).build();
         return limpio.getPrincipal().ofType(JwtAuthenticationToken.class)
             .map(auth -> limpio.mutate().request(r -> r.headers(h -> {
-                h.set("X-Usuario-Id", String.valueOf(auth.getToken().getClaim("id")));
+                h.set("X-Usuario-Id", String.valueOf(auth.getToken().getClaims().get("id")));
                 h.set("X-Usuario-Rol", auth.getToken().getClaimAsString("rol"));
             })).build()).defaultIfEmpty(limpio).flatMap(chain::filter);
     }

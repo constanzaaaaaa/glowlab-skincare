@@ -41,6 +41,7 @@ public class PedidoService {
         try { catalogo.descontar(cantidades.entrySet().stream().map(i -> new CrearPedidoDTO.Item(i.getKey(),i.getValue())).toList()); }
         catch(FeignException.Conflict e) { p.setEstado(Pedido.Estado.RECHAZADO); p.setMotivoRechazo("Stock insuficiente"); return pedidos.save(p); }
         var pago=pagos.procesar(new PagoDTO(p.getId(),usuarioId,total,false));
+        if(pago==null || !"APROBADO".equals(pago.estado())) throw new ResponseStatusException(HttpStatus.BAD_GATEWAY,"Pago no confirmado; pedido pendiente de revision");
         p.setEstado(Pedido.Estado.PAGADO); p.setFolioBoleta(pago.folioBoleta()); return pedidos.save(p);
     }
 }

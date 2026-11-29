@@ -8,10 +8,10 @@ Eureka (8761), API Gateway (8080), auth-service (8091), ms-usuarios (8090), ms-c
 1. Copiar .env.example a .env, asignar DB_PASSWORD y JWT_SECRET (mínimo 32 bytes aleatorios; no compartir). Opcionalmente asignar GLOWLAB_DEMO_PASSWORD para cargar las cuatro cuentas de prueba con una contraseña elegida localmente.
 2. docker compose up --build -d
 3. Verificar servicios en http://localhost:8761 y Swagger en http://localhost:8080/swagger-ui.html.
-4. Con Java 21 y Maven: mvn test (las pruebas de integración con MySQL requieren configuración adicional). No se han ejecutado compilación ni contenedores en este entorno.
+4. Con Java 21 y Maven: mvn test (las pruebas de integración con MySQL requieren configuración adicional). Se incluyen pruebas unitarias de catálogo, JWT y pagos simulados. No se han ejecutado las pruebas, la compilación ni los contenedores en este entorno.
 
 ## Rutas
-- POST /api/v1/auth/login con email y password, GET /api/v1/auth/validate?token=...
+- POST /api/v1/auth/login con email y password, GET /api/v1/auth/validate?token=..., POST /api/v1/auth/refresh con token
 - GET/POST /api/v1/usuarios; GET/PUT/DELETE /api/v1/usuarios/{id}; GET /api/v1/usuarios/regiones, /comunas, /regiones/{id}/comunas.
 - GET/POST /api/v1/catalogo/productos; GET/PUT/DELETE /api/v1/catalogo/productos/{id}; GET /api/v1/catalogo/productos/codigo/{codigo}, /criticos. CRUD categorías en /api/v1/catalogo/categorias.
 - GET /api/v1/contenido/articulos y /articulos/{slug}; POST/GET /api/v1/contenido/mensajes; DELETE /mensajes/{id}.
