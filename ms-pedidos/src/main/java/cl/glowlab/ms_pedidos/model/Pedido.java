@@ -1,0 +1,20 @@
+package cl.glowlab.ms_pedidos.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import lombok.Data;
+import java.time.*;
+import java.math.BigDecimal;
+@Data @Entity
+public class Pedido {
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+    @NotNull private Long usuarioId;
+    @NotNull private LocalDateTime fechaCreacion=LocalDateTime.now();
+    @Column(precision=14,scale=2) private BigDecimal total;
+    @Enumerated(EnumType.STRING) private Estado estado=Estado.PENDIENTE;
+    private String motivoRechazo;
+    private Long folioBoleta;
+    @OneToMany(cascade=CascadeType.ALL,fetch=FetchType.EAGER) @JoinColumn(name="pedido_id")
+    private java.util.List<PedidoItem> items=new java.util.ArrayList<>();
+    public enum Estado { PENDIENTE,PAGADO,RECHAZADO }
+}
