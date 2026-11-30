@@ -23,3 +23,15 @@ Eureka (8761), API Gateway (8080), auth-service (8091), ms-usuarios (8090), ms-c
 
 ## Datos iniciales
 Se conservan 7 categorías, 8 productos, 3 regiones, 7 comunas, 3 artículos de blog y las cuentas de prueba (activadas solo con la variable indicada). Las imágenes mantienen las rutas del frontend original.
+## Integración con React (Vite)
+
+El API Gateway permite CORS desde `http://localhost:5173` y `http://127.0.0.1:5173` (Vite dev), además de `http://localhost:4173` y `http://127.0.0.1:4173` (preview). Configura `VITE_API_URL=http://localhost:8080/api/v1` en el frontend. El código fuente React (`frontend/src` y `frontend/index.html`) no está presente en esta rama del repositorio; solo se encuentran `package.json`, configuración antigua y reportes de cobertura. Por eso no se pueden enlazar de forma segura las páginas y componentes existentes hasta incorporar esos archivos.
+
+### Contratos para el cliente React
+- Login: `POST /auth/login` con `{ email, password }`; respuesta `{ token, tipo, usuario: { id, run, nombre, apellidos, email, rol, estado } }`.
+- Catálogo: `GET /catalogo/productos?soloActivos=true` y `GET /catalogo/categorias`. La API devuelve `estado` como `ACTIVO`/`INACTIVO`, y usa `id` numérico además de `codigo`.
+- Blog: `GET /contenido/articulos`.
+- Registro: `POST /usuarios` con `run`, `nombre`, `apellidos`, `email`, `password`, `fechaNacimiento`, `regionId`, `comunaId`, `direccion`.
+- Pedido: `POST /pedidos` con `{ items: [{ productoId, cantidad }], simularRechazo: false }`; requiere token de un rol autorizado. El carrito del navegador se debe convertir de `codigo` a `productoId` antes de enviar.
+
+No enviar contraseñas ni tokens al repositorio. Los pagos de este backend son simulados.
