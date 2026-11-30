@@ -15,6 +15,7 @@ public class Pedido {
     @Enumerated(EnumType.STRING) private Estado estado=Estado.PENDIENTE;
     private String motivoRechazo;
     private Long folioBoleta;
+
     private String entregaNombre;
     private String entregaApellidos;
     private String entregaCorreo;
@@ -26,6 +27,7 @@ public class Pedido {
     private String entregaRegion;
     private Long entregaComunaId;
     private String entregaComuna;
+
     @OneToMany(cascade=CascadeType.ALL,fetch=FetchType.EAGER) @JoinColumn(name="pedido_id")
     private java.util.List<PedidoItem> items=new java.util.ArrayList<>();
     public enum Estado { PENDIENTE,PAGADO,RECHAZADO }
