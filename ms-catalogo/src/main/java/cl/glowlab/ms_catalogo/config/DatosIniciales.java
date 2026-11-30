@@ -5,9 +5,9 @@ import cl.glowlab.ms_catalogo.repository.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import lombok.RequiredArgsConstructor;
-import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.util.*;
+
 @Component @RequiredArgsConstructor
 public class DatosIniciales implements CommandLineRunner {
     private final CategoriaRepository categorias;
@@ -31,9 +31,20 @@ public class DatosIniciales implements CommandLineRunner {
             producto("GL-007","Bright Eye Contour","Contorno de ojos iluminador que reduce ojeras y lineas de expresion con cafeina y vitamina E.","14990",3,4,ids.get(7),"productos/contorno1.webp");
             producto("GL-008","Vitamin C Radiance Serum","Serum antioxidante con vitamina C estabilizada que unifica el tono e ilumina la piel opaca.","16990",9,3,ids.get(2),"productos/suero1.webp");
         }
+        productos.findByCodigo("GL-002").ifPresent(p -> {
+            if(p.getOfertaTipo()==null || p.getOfertaTipo().isBlank()) { p.setOfertaTipo("2x1"); productos.save(p); }
+        });
+        productos.findByCodigo("GL-008").ifPresent(p -> {
+            if(p.getOfertaTipo()==null || p.getOfertaTipo().isBlank()) {
+                p.setOfertaTipo("porcentaje"); p.setDescuentoPorcentaje(20); productos.save(p);
+            }
+        });
     }
     private Long categoria(String nombre) { Categoria c=new Categoria(); c.setNombre(nombre); return categorias.save(c).getId(); }
     private void producto(String codigo,String nombre,String descripcion,String precio,int stock,int critico,Long categoria,String imagen) {
-        Producto p=new Producto(); p.setCodigo(codigo); p.setNombre(nombre); p.setDescripcion(descripcion); p.setPrecio(new BigDecimal(precio)); p.setStock(stock); p.setStockCritico(critico); p.setCategoriaId(categoria); p.setImagen(imagen); productos.save(p);
+        Producto p=new Producto(); p.setCodigo(codigo); p.setNombre(nombre); p.setDescripcion(descripcion); p.setPrecio(new BigDecimal(precio)); p.setStock(stock); p.setStockCritico(critico); p.setCategoriaId(categoria); p.setImagen(imagen);
+        if("GL-002".equals(codigo)) p.setOfertaTipo("2x1");
+        if("GL-008".equals(codigo)) { p.setOfertaTipo("porcentaje"); p.setDescuentoPorcentaje(20); }
+        productos.save(p);
     }
 }

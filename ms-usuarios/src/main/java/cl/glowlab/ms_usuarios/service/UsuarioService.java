@@ -2,15 +2,16 @@ package cl.glowlab.ms_usuarios.service;
 
 import cl.glowlab.ms_usuarios.model.*;
 import cl.glowlab.ms_usuarios.repository.*;
+import cl.glowlab.ms_usuarios.dto.ActualizarPerfilDTO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
 import lombok.RequiredArgsConstructor;
 import java.util.*;
-import java.math.BigDecimal;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import cl.glowlab.ms_usuarios.dto.UsuarioLoginDTO;
+
 @Service @RequiredArgsConstructor
 public class UsuarioService {
     private final UsuarioRepository usuarios;
@@ -26,6 +27,13 @@ public class UsuarioService {
         clave(u,null); return guardar(u);
     }
     @Transactional public Usuario actualizar(Long id,Usuario u) { Usuario anterior=obtener(id); u.setId(id); clave(u,anterior.getPassword()); return guardar(u); }
+    @Transactional public Usuario actualizarPerfil(Long id, ActualizarPerfilDTO datos) {
+        Usuario usuario=obtener(id);
+        usuario.setNombre(datos.nombre().trim());
+        usuario.setApellidos(datos.apellidos().trim());
+        usuario.setDireccion(datos.direccion().trim());
+        return usuarios.save(usuario);
+    }
     private void clave(Usuario u,String anterior) {
         if(u.getPassword()==null || u.getPassword().isBlank()) { if(anterior==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Contrasena requerida"); u.setPassword(anterior); return; }
         int longitud=u.getPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length;

@@ -3,8 +3,8 @@ package cl.glowlab.ms_catalogo.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.Data;
-import java.time.*;
 import java.math.BigDecimal;
+
 @Data @Entity
 public class Producto {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
@@ -17,6 +17,8 @@ public class Producto {
     @NotNull private Long categoriaId;
     @Column(columnDefinition="LONGTEXT") private String imagen;
     @NotNull @Enumerated(EnumType.STRING) private Estado estado=Estado.ACTIVO;
+    private String ofertaTipo="ninguna";
+    private Integer descuentoPorcentaje=0;
     public enum Estado { ACTIVO, INACTIVO }
     public boolean isCritico() { return stockCritico != null && stock != null && stock <= stockCritico; }
 }

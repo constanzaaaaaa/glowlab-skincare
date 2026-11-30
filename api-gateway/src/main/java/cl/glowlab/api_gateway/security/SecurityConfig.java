@@ -12,6 +12,7 @@ import org.springframework.security.oauth2.jwt.*;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.server.resource.authentication.*;
 import org.springframework.security.web.server.SecurityWebFilterChain;
+
 @Configuration
 public class SecurityConfig {
     @Value("${jwt.secret}") private String secret;
@@ -30,6 +31,8 @@ public class SecurityConfig {
                 .pathMatchers("/api/v1/auth/**").permitAll()
                 .pathMatchers(HttpMethod.POST,"/api/v1/usuarios").permitAll()
                 .pathMatchers(HttpMethod.GET,"/api/v1/usuarios/regiones/**","/api/v1/usuarios/comunas/**").permitAll()
+                .pathMatchers(HttpMethod.GET,"/api/v1/usuarios/perfil").hasAnyRole("ADMIN","VENDEDOR","CLIENTE")
+                .pathMatchers(HttpMethod.PUT,"/api/v1/usuarios/perfil").hasAnyRole("ADMIN","VENDEDOR","CLIENTE")
                 .pathMatchers("/api/v1/usuarios/**").hasRole("ADMIN")
                 .pathMatchers(HttpMethod.GET,"/api/v1/catalogo/productos/criticos").hasAnyRole("ADMIN","VENDEDOR")
                 .pathMatchers(HttpMethod.GET,"/api/v1/catalogo/**").permitAll()
