@@ -1,4 +1,5 @@
 import axios from "axios";
+import { mensajeErrorApi } from "./erroresApi";
 
 export const TOKEN_KEY = "glowlab_access_token_v1";
 export const USUARIO_KEY = "glowlab_usuario_v1";
@@ -66,19 +67,7 @@ api.interceptors.request.use((config) => {
 
 api.interceptors.response.use(
   (respuesta) => respuesta,
-  (error) => {
-    const datos = error.response?.data;
-    const mensaje =
-      datos?.detail ||
-      datos?.message ||
-      datos?.error_description ||
-      (typeof datos === "string" ? datos : null) ||
-      (error.code === "ERR_NETWORK"
-        ? "No se pudo conectar con el backend. Comprueba que el API Gateway esté iniciado en http://localhost:8080."
-        : error.message) ||
-      "Ocurrió un error al comunicarse con el servidor.";
-    return Promise.reject(new Error(mensaje));
-  }
+  (error) => Promise.reject(new Error(mensajeErrorApi(error)))
 );
 
 export function rutaImagen(imagen) {
