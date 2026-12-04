@@ -70,7 +70,21 @@ El backend crea las cuentas iniciales solo cuando `GLOWLAB_DEMO_PASSWORD` está 
 - Cliente: `camila@gmail.com`
 - Cliente: `diego@duoc.cl`
 
-La contraseña de las cuentas de demostración es el valor configurado en `GLOWLAB_DEMO_PASSWORD`. No se incluye una contraseña fija en el repositorio.
+La contraseña de las cuentas de demostración es el valor configurado en `GLOWLAB_DEMO_PASSWORD` y debe tener entre 4 y 10 caracteres, sin ser solo espacios, igual que la validación del frontend. No se incluye una contraseña fija en el repositorio.
+
+### Recuperar las cuentas demo sin borrar MySQL
+
+Cambiar `.env` por sí solo no modifica contraseñas ya guardadas. Para restablecer exclusivamente las cuatro cuentas demo, desde la raíz del repositorio y con MySQL iniciado, ejecuta en PowerShell:
+
+```powershell
+docker compose build ms-usuarios
+$clave = Read-Host "Nueva clave demo (4 a 10 caracteres)"
+docker compose run --rm --no-deps -e "GLOWLAB_DEMO_PASSWORD=$clave" ms-usuarios --glowlab.reset-demo-password=true
+```
+
+El contenedor temporal termina después de guardar las claves con BCrypt. Si una cuenta demo falta, se crea; si el correo o RUN corresponde a otra identidad o rol, la operación se cancela sin cambios parciales. No altera roles, estados, perfiles, pedidos ni productos existentes. Una cuenta previamente inactiva conserva su estado.
+
+Después de una ejecución exitosa, configura esa misma clave en la variable `GLOWLAB_DEMO_PASSWORD` de tu archivo local `.env` y ejecuta `docker compose up -d --no-deps ms-usuarios`. No uses `docker compose down -v`. El modo de restablecimiento no se ejecuta durante un arranque normal, no abre un servidor HTTP y no se registra en Eureka.
 
 ## 6. Pruebas y compilación
 

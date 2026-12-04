@@ -1,4 +1,4 @@
-import { obtenerErrorRun, validarCorreo, validarRun } from "../src/utils/validaciones";
+import { obtenerErrorRun, validarCorreo, validarRun, validarPassword } from "../src/utils/validaciones";
 
 describe("GlowLab: validaciones de formularios", () => {
   it("06 - acepta correo de dominio DUOC", () => {
@@ -16,5 +16,12 @@ describe("GlowLab: validaciones de formularios", () => {
     expect(obtenerErrorRun("123456781")).toContain("no es válido");
     expect(obtenerErrorRun("123456781")).not.toContain("corresponde");
     expect(obtenerErrorRun("123456781")).not.toContain("5");
+  });
+  it("acepta contraseñas de 4 a 10 caracteres y rechaza las demás", () => {
+    expect(validarPassword("1234")).toBeTrue();
+    expect(validarPassword("Abcd123456")).toBeTrue();
+    expect(validarPassword("123")).toBeFalse();
+    expect(validarPassword("Abcd1234567")).toBeFalse();
+    expect(validarPassword("    ")).toBeFalse();
   });
 });

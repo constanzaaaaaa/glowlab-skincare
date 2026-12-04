@@ -36,8 +36,8 @@ public class UsuarioService {
     }
     private void clave(Usuario u,String anterior) {
         if(u.getPassword()==null || u.getPassword().isBlank()) { if(anterior==null) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Contrasena requerida"); u.setPassword(anterior); return; }
-        int longitud=u.getPassword().getBytes(java.nio.charset.StandardCharsets.UTF_8).length;
-        if(longitud<4 || longitud>72) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Contrasena invalida");
+        int longitud=u.getPassword().length();
+        if(longitud<4 || longitud>10) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Contrasena invalida");
         u.setPassword(encoder.encode(u.getPassword()));
     }
     private Usuario guardar(Usuario u) {
