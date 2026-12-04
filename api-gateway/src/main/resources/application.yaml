@@ -1,0 +1,74 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: auth-service
+              uri: lb://AUTH-SERVICE
+              predicates:
+                - Path=/api/v1/auth,/api/v1/auth/**
+              filters:
+                - RewritePath=/api/v1/auth/v3/api-docs, /v3/api-docs
+            - id: ms-usuarios
+              uri: lb://MS-USUARIOS
+              predicates:
+                - Path=/api/v1/usuarios,/api/v1/usuarios/**
+              filters:
+                - RewritePath=/api/v1/usuarios/v3/api-docs, /v3/api-docs
+            - id: ms-catalogo
+              uri: lb://MS-CATALOGO
+              predicates:
+                - Path=/api/v1/catalogo,/api/v1/catalogo/**
+              filters:
+                - RewritePath=/api/v1/catalogo/v3/api-docs, /v3/api-docs
+            - id: ms-pedidos
+              uri: lb://MS-PEDIDOS
+              predicates:
+                - Path=/api/v1/pedidos,/api/v1/pedidos/**
+              filters:
+                - RewritePath=/api/v1/pedidos/v3/api-docs, /v3/api-docs
+            - id: ms-pagos
+              uri: lb://MS-PAGOS
+              predicates:
+                - Path=/api/v1/pagos,/api/v1/pagos/**
+              filters:
+                - RewritePath=/api/v1/pagos/v3/api-docs, /v3/api-docs
+            - id: ms-contenido
+              uri: lb://MS-CONTENIDO
+              predicates:
+                - Path=/api/v1/contenido,/api/v1/contenido/**
+              filters:
+                - RewritePath=/api/v1/contenido/v3/api-docs, /v3/api-docs
+          globalcors:
+            add-to-simple-url-handler-mapping: true
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: ["http://localhost:5000", "http://127.0.0.1:5000", "http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"]
+                allowedMethods: [GET, POST, PUT, DELETE, OPTIONS]
+                allowedHeaders: ["Authorization", "Content-Type"]
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+jwt:
+  secret: ${JWT_SECRET}
+springdoc:
+  swagger-ui:
+    urls:
+      - name: auth-service
+        url: /api/v1/auth/v3/api-docs
+      - name: ms-usuarios
+        url: /api/v1/usuarios/v3/api-docs
+      - name: ms-catalogo
+        url: /api/v1/catalogo/v3/api-docs
+      - name: ms-pedidos
+        url: /api/v1/pedidos/v3/api-docs
+      - name: ms-pagos
+        url: /api/v1/pagos/v3/api-docs
+      - name: ms-contenido
+        url: /api/v1/contenido/v3/api-docs
